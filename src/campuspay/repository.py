@@ -53,18 +53,3 @@ class WalletRepository:
 
         if amount_cents <= 0:
             raise ValueError("Transfer amount must be positive")
-
-        if from_id == to_id:
-            raise ValueError("Cannot transfer to the same account")
-
-        sender = self.get_wallet(from_id)
-        receiver = self.get_wallet(to_id)
-
-        if sender.balance_cents < amount_cents:
-            raise InsufficientFundsError(
-                "Insufficient funds for transfer"
-            )
-
-        # Only update balances after all validation succeeds.
-        sender.balance_cents -= amount_cents
-        receiver.balance_cents += amount_cents
